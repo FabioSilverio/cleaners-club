@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filiação — Cleaners Club</title>
+  <meta name="description" content="Solicite sua filiação ao Cleaners Club e entre para a associação de profissionais da limpeza.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #0a2540; overflow-x: hidden; line-height: 1.6;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      background: linear-gradient(135deg,#f9a825 0%,#f4724e 22%,#e8527a 44%,#c94080 58%,#9b45b5 78%,#6e5ce6 100%);
+    }
+    img { max-width:100%; display:block; }
+    a { text-decoration:none; color:inherit; }
+
+    .book-nav {
+      padding:14px 48px; display:flex; align-items:center; justify-content:space-between;
+      background:rgba(255,255,255,.06); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    }
+    .book-logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:20px; color:#fff; }
+    .book-logo svg { width:36px; height:36px; }
+    .book-back { font-size:14px; font-weight:600; color:rgba(255,255,255,.85); display:flex; align-items:center; gap:6px; transition:color .2s; }
+    .book-back:hover { color:#fff; }
+
+    .book-wrapper {
+      display:flex; justify-content:center; align-items:flex-start;
+      padding:60px 24px 80px; min-height:calc(100vh - 64px);
+    }
+
+    .book-container {
+      display:grid; grid-template-columns:1fr 1fr; gap:0;
+      max-width:960px; width:100%;
+      background:#fff; border-radius:24px;
+      box-shadow:0 25px 80px rgba(0,0,0,.2), 0 0 0 1px rgba(255,255,255,.1);
+      overflow:hidden;
+      animation:bookFadeUp .7s ease both;
+    }
+    @keyframes bookFadeUp {
+      from { opacity:0; transform:translateY(30px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+
+    .book-info {
+      background:linear-gradient(160deg,#0a2540 0%,#1b3a5c 100%);
+      padding:48px 40px; color:#fff; display:flex; flex-direction:column; justify-content:space-between;
+    }
+    .book-info-title { font-size:28px; font-weight:800; line-height:1.25; margin-bottom:12px; }
+    .book-info-sub { font-size:15px; color:rgba(255,255,255,.7); line-height:1.65; margin-bottom:32px; }
+
+    .book-info-features { display:flex; flex-direction:column; gap:18px; margin-bottom:40px; }
+    .book-info-feat { display:flex; align-items:flex-start; gap:14px; }
+    .book-info-feat-icon {
+      width:40px; height:40px; min-width:40px; border-radius:12px;
+      background:rgba(99,91,255,.25); display:flex; align-items:center; justify-content:center;
+    }
+    .book-info-feat-icon svg { width:20px; height:20px; color:#a78bfa; }
+    .book-info-feat-text h4 { font-size:14px; font-weight:700; margin-bottom:2px; }
+    .book-info-feat-text p { font-size:13px; color:rgba(255,255,255,.6); line-height:1.5; }
+
+    .book-info-trust { display:flex; align-items:center; gap:12px; padding-top:24px; border-top:1px solid rgba(255,255,255,.1); }
+    .book-info-trust-stars { display:flex; gap:2px; }
+    .book-info-trust-stars svg { width:16px; height:16px; color:#f9a825; }
+    .book-info-trust-text { font-size:13px; color:rgba(255,255,255,.6); }
+    .book-info-trust-text strong { color:#fff; }
+
+    .book-form-side { padding:48px 40px; display:flex; flex-direction:column; }
+    .book-form-title { font-size:24px; font-weight:800; margin-bottom:6px; }
+    .book-form-sub { font-size:14px; color:#425466; margin-bottom:28px; }
+
+    .book-field { margin-bottom:18px; }
+    .book-label { display:block; font-size:13px; font-weight:600; color:#425466; margin-bottom:6px; }
+    .book-input, .book-select, .book-textarea {
+      width:100%; padding:12px 16px; font-size:15px; font-family:inherit;
+      border:1.5px solid #e3e8ee; border-radius:12px; background:#f6f9fc;
+      color:#0a2540; transition:border-color .2s, box-shadow .2s;
+      outline:none;
+    }
+    .book-input:focus, .book-select:focus, .book-textarea:focus {
+      border-color:#635bff; box-shadow:0 0 0 3px rgba(99,91,255,.12);
+    }
+    .book-input::placeholder, .book-textarea::placeholder { color:#9ca3af; }
+    .book-select { appearance:none; cursor:pointer; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' stroke='%23425466' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; padding-right:36px; }
+    .book-textarea { resize:vertical; min-height:90px; }
+
+    .book-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+
+    .book-submit {
+      width:100%; margin-top:8px; padding:14px 24px;
+      font-size:16px; font-weight:700; font-family:inherit;
+      color:#fff; background:#635bff; border:none; border-radius:12px;
+      cursor:pointer; transition:all .25s;
+      box-shadow:0 4px 14px rgba(99,91,255,.35);
+      display:flex; align-items:center; justify-content:center; gap:8px;
+    }
+    .book-submit:hover { background:#4f46e5; transform:translateY(-2px); box-shadow:0 8px 24px rgba(99,91,255,.4); }
+    .book-submit:active { transform:translateY(0); }
+    .book-submit svg { width:18px; height:18px; transition:transform .2s; }
+    .book-submit:hover svg { transform:translateX(3px); }
+
+    .book-secure { display:flex; align-items:center; justify-content:center; gap:6px; margin-top:14px; font-size:12px; color:#9ca3af; }
+    .book-secure svg { width:14px; height:14px; }
+
+    .book-success {
+      display:none; text-align:center; padding:60px 20px;
+      animation:bookFadeUp .5s ease both;
+    }
+    .book-success.active { display:flex; flex-direction:column; align-items:center; justify-content:center; flex:1; }
+    .book-success-icon { width:72px; height:72px; margin-bottom:20px; color:#10b981; }
+    .book-success h2 { font-size:24px; font-weight:800; margin-bottom:8px; }
+    .book-success p { font-size:15px; color:#425466; max-width:340px; line-height:1.65; margin-bottom:24px; }
+    .book-success-btn {
+      display:inline-flex; align-items:center; gap:6px;
+      padding:12px 28px; font-size:14px; font-weight:700; font-family:inherit;
+      color:#fff; background:#635bff; border:none; border-radius:12px;
+      cursor:pointer; transition:all .25s; text-decoration:none;
+      min-height:48px; align-items:center;
+    }
+    .book-success-btn:hover { background:#4f46e5; transform:translateY(-2px); }
+
+    @media(max-width:768px) {
+      .book-nav { padding:12px 16px; }
+      .book-logo { font-size:17px; }
+      .book-logo svg { width:32px; height:32px; }
+      .book-back { font-size:13px; min-height:44px; align-items:center; padding:8px 0; }
+      .book-wrapper { padding:24px 16px 48px; min-height:auto; }
+      .book-container { grid-template-columns:1fr; border-radius:16px; }
+      .book-info { padding:28px 20px; }
+      .book-info-title { font-size:24px; margin-bottom:10px; }
+      .book-info-sub { font-size:14px; margin-bottom:24px; }
+      .book-info-features { gap:14px; margin-bottom:28px; }
+      .book-info-feat-icon { width:36px; height:36px; min-width:36px; }
+      .book-info-feat-text h4 { font-size:13px; }
+      .book-info-feat-text p { font-size:12px; }
+      .book-info-trust { flex-wrap:wrap; padding-top:20px; gap:10px; }
+      .book-info-trust-text { font-size:12px; }
+      .book-form-side { padding:28px 20px; }
+      .book-form-title { font-size:20px; }
+      .book-form-sub { font-size:13px; margin-bottom:20px; }
+      .book-field { margin-bottom:14px; }
+      .book-input, .book-select, .book-textarea { padding:12px 14px; font-size:16px; min-height:48px; }
+      .book-row { grid-template-columns:1fr; gap:0; }
+      .book-submit { min-height:52px; padding:16px; font-size:15px; margin-top:4px; }
+      .book-success { padding:40px 16px; }
+      .book-success h2 { font-size:20px; }
+      .book-success p { font-size:14px; }
+      .book-success-btn { min-height:48px; width:100%; justify-content:center; }
+    }
+    @media(max-width:480px) {
+      .book-nav { padding:10px 12px; }
+      .book-logo { font-size:15px; }
+      .book-logo svg { width:28px; height:28px; }
+      .book-wrapper { padding:16px 12px 40px; }
+      .book-info { padding:24px 16px; }
+      .book-info-title { font-size:20px; }
+      .book-form-side { padding:24px 16px; }
+      .book-form-title { font-size:18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="book-nav">
+    <a class="book-logo" href="index.html">
+      <svg viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="2"/>
+        <rect x="16" y="4" width="4" height="18" rx="2" fill="currentColor" opacity=".85"/>
+        <ellipse cx="18" cy="26" rx="9" ry="4" stroke="currentColor" stroke-width="2" fill="none"/>
+        <path d="M12 25c1-2 3-3 6-3s5 1 6 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <circle cx="22" cy="8" r="1.5" fill="currentColor" opacity=".5"/>
+        <circle cx="13" cy="10" r="1" fill="currentColor" opacity=".4"/>
+      </svg>
+      Cleaners Club
+    </a>
+    <a class="book-back" href="index.html">
+      <svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Voltar ao início
+    </a>
+  </nav>
+
+  <div class="book-wrapper">
+    <div class="book-container">
+
+      <div class="book-info">
+        <div>
+          <h1 class="book-info-title">Solicite sua<br>Filiação ao Clube</h1>
+          <p class="book-info-sub">Preencha seus dados profissionais abaixo e nossa equipe retornará em até 24 horas com os próximos passos da sua afiliação.</p>
+
+          <div class="book-info-features">
+            <div class="book-info-feat">
+              <div class="book-info-feat-icon">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div class="book-info-feat-text">
+                <h4>Profissionais Verificados</h4>
+                <p>Com antecedentes verificados, segurados e treinados nos mais altos padrões.</p>
+              </div>
+            </div>
+            <div class="book-info-feat">
+              <div class="book-info-feat-icon">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div class="book-info-feat-text">
+                <h4>Ativação Rápida</h4>
+                <p>Após a aprovação, seu perfil é ativado rapidamente para acessar os benefícios da associação.</p>
+              </div>
+            </div>
+            <div class="book-info-feat">
+              <div class="book-info-feat-icon">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+              </div>
+              <div class="book-info-feat-text">
+                <h4>Suporte ao Associado</h4>
+                <p>Você conta com suporte contínuo para onboarding, dúvidas e evolução dentro do clube.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-info-trust">
+          <div class="book-info-trust-stars">
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 .5l2.47 5 5.53.8-4 3.9.94 5.5L8 13.2l-4.94 2.5.94-5.5-4-3.9 5.53-.8L8 .5z"/></svg>
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 .5l2.47 5 5.53.8-4 3.9.94 5.5L8 13.2l-4.94 2.5.94-5.5-4-3.9 5.53-.8L8 .5z"/></svg>
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 .5l2.47 5 5.53.8-4 3.9.94 5.5L8 13.2l-4.94 2.5.94-5.5-4-3.9 5.53-.8L8 .5z"/></svg>
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 .5l2.47 5 5.53.8-4 3.9.94 5.5L8 13.2l-4.94 2.5.94-5.5-4-3.9 5.53-.8L8 .5z"/></svg>
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 .5l2.47 5 5.53.8-4 3.9.94 5.5L8 13.2l-4.94 2.5.94-5.5-4-3.9 5.53-.8L8 .5z"/></svg>
+          </div>
+          <div class="book-info-trust-text">
+            <strong>4,97</strong> nota média de <strong>3.218</strong> associados
+          </div>
+        </div>
+      </div>
+
+      <div class="book-form-side">
+        <form id="bookForm" class="book-form-content">
+          <h2 class="book-form-title">Seus Dados</h2>
+          <p class="book-form-sub">Usaremos essas informações para avaliar sua filiação.</p>
+
+          <div class="book-row">
+            <div class="book-field">
+              <label class="book-label" for="firstName">Nome *</label>
+              <input class="book-input" type="text" id="firstName" name="firstName" placeholder="João" required>
+            </div>
+            <div class="book-field">
+              <label class="book-label" for="lastName">Sobrenome *</label>
+              <input class="book-input" type="text" id="lastName" name="lastName" placeholder="Silva" required>
+            </div>
+          </div>
+
+          <div class="book-field">
+            <label class="book-label" for="email">E-mail *</label>
+            <input class="book-input" type="email" id="email" name="email" placeholder="joao@exemplo.com" required>
+          </div>
+
+          <div class="book-field">
+            <label class="book-label" for="phone">Telefone *</label>
+            <input class="book-input" type="tel" id="phone" name="phone" placeholder="(11) 91234-5678" required>
+          </div>
+
+          <div class="book-field">
+            <label class="book-label" for="address">Cidade / Região *</label>
+            <input class="book-input" type="text" id="address" name="address" placeholder="Ex.: Zona Sul, São Paulo - SP" required>
+          </div>
+
+          <div class="book-row">
+            <div class="book-field">
+              <label class="book-label" for="service">Área de Atuação</label>
+              <select class="book-select" id="service" name="service">
+                <option value="residencial">Limpeza Residencial</option>
+                <option value="comercial">Limpeza Comercial</option>
+                <option value="pos-obra">Pós-obra</option>
+                <option value="equipe">Equipe de Limpeza</option>
+              </select>
+            </div>
+            <div class="book-field">
+              <label class="book-label" for="bedrooms">Tempo de Experiência</label>
+              <select class="book-select" id="bedrooms" name="bedrooms">
+                <option value="menos1">Menos de 1 ano</option>
+                <option value="1a3" selected>1 a 3 anos</option>
+                <option value="3a5">3 a 5 anos</option>
+                <option value="5a10">5 a 10 anos</option>
+                <option value="10+">Mais de 10 anos</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="book-field">
+            <label class="book-label" for="notes">Observações Adicionais</label>
+            <textarea class="book-textarea" id="notes" name="notes" placeholder="Conte sua especialidade, certificações, disponibilidade e qualquer informação relevante."></textarea>
+          </div>
+
+          <button class="book-submit" type="submit">
+            Enviar Filiação
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+
+          <div class="book-secure">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            Seus dados estão seguros e nunca são compartilhados com terceiros
+          </div>
+        </form>
+
+        <div class="book-success" id="bookSuccess">
+          <svg class="book-success-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <h2>Filiação Enviada!</h2>
+          <p>Recebemos seus dados. Nossa equipe vai analisar sua solicitação de filiação e retornar em até 24 horas com os próximos passos.</p>
+          <a class="book-success-btn" href="index.html">Voltar ao Início</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('bookForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.style.display = 'none';
+      document.getElementById('bookSuccess').classList.add('active');
+    });
+  </script>
+
+</body>
+</html>
+
